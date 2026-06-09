@@ -1,0 +1,100 @@
+﻿@model EventEase.Models.Event
+
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<div class="event-form-page">
+
+    <div class="event-form-title-wrap">
+        <h1 class="event-form-title">Create Event</h1>
+    </div>
+
+    <div class="event-form-box">
+        <form asp-action="Create" method="post" class="event-form-layout">
+
+            <div class="event-form-row">
+                <label asp-for="EventName" class="event-form-label">Event Name</label>
+                <input asp-for="EventName" class="event-form-input" />
+            </div>
+
+            <div class="event-form-row">
+                <label asp-for="EventTypeId" class="event-form-label">Event type</label>
+                <select asp-for="EventTypeId" asp-items="ViewBag.EventTypes" class="event-form-input">
+                    <option value="">Select Event Type</option>
+                </select>
+            </div>
+
+            <div class="event-form-row">
+                <label asp-for="StartDate" class="event-form-label">Start date</label>
+                <input asp-for="StartDate" type="date" class="event-form-input" />
+            </div>
+
+            <div class="event-form-row">
+                <label asp-for="EndDate" class="event-form-label">End date</label>
+                <input asp-for="EndDate" type="date" class="event-form-input" />
+            </div>
+
+            <div class="event-form-row">
+                <label asp-for="ImageUrl" class="event-form-label">Image url</label>
+                <input asp-for="ImageUrl" class="event-form-input" />
+            </div>
+
+            <div class="event-form-row">
+                <label class="event-form-label">Reference no.</label>
+                <input value="Auto Generated" class="event-form-input" readonly />
+            </div>
+
+            <div class="event-form-row">
+                <label asp-for="ClientId" class="event-form-label">Client</label>
+                <select asp-for="ClientId" asp-items="ViewBag.Clients" class="event-form-input">
+                    <option value="">Select Client</option>
+                </select>
+            </div>
+
+            <div class="event-form-row">
+                <label asp-for="SpecialistId" class="event-form-label">Specialist</label>
+                <select asp-for="SpecialistId" asp-items="ViewBag.Specialists" class="event-form-input">
+                    <option value="">Select Specialist</option>
+                </select>
+            </div>
+
+            <div class="event-form-row">
+                <label asp-for="VenueId" class="event-form-label">Venue</label>
+                <select asp-for="VenueId" asp-items="ViewBag.Venues" class="event-form-input">
+                    <option value="">Select Venue Later</option>
+                </select>
+            </div>
+
+            <div class="event-form-description-wrap">
+                <label asp-for="Description" class="event-form-description-label">Description</label>
+                <textarea asp-for="Description" class="event-form-description-box"></textarea>
+            </div>
+
+            <div class="event-form-buttons">
+                <button type="submit" class="event-form-btn">Create</button>
+                <a asp-action="Index" class="event-form-btn event-secondary-btn">Back to Events</a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+@*Source: Microsoft Learn - ASP.NET Core MVC Views
+ https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio 
+ Source: Microsoft Learn - CRUD
+ https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support
+Description: Razor syntax used to display dynamic data such as events,venues and bookings.*@
+
+
+@*References*@
+@*wadepickett (2026). Part 3, add a view to an ASP.NET Core MVC app. [online] Microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio [Accessed 18 Mar. 2026].*@
+@*Rick-Anderson (n.d.). Provide CRUD (Create, Read, Update, Delete) Data Form Entry Support. [online] learn.microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support [Accessed 18 Mar. 2026].*@
+@*Codecademy (2025). What is CRUD? Explained. [online] Codecademy. Available at: https://www.codecademy.com/article/what-is-crud-explained [Accessed 18 Mar. 2026].*@

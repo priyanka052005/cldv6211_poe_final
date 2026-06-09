@@ -1,0 +1,70 @@
+﻿@model EventEase.Models.Client
+
+@{
+    ViewData["Title"] = "Client Details";
+}
+
+<div class="client-form-page">
+
+    <div class="client-form-title-wrap">
+        <h1 class="client-form-title">Client Details</h1>
+    </div>
+
+    <div class="client-form-box">
+        <div class="client-form-layout">
+
+            <div class="client-form-row">
+                <label class="client-form-label">First Name</label>
+                <input value="@Model.FirstName" class="client-form-input" readonly />
+            </div>
+
+            <div class="client-form-row">
+                <label class="client-form-label">Last Name</label>
+                <input value="@Model.LastName" class="client-form-input" readonly />
+            </div>
+
+            <div class="client-form-row">
+                <label class="client-form-label">Date of Birth</label>
+                <input value="@Model.DateOfBirth.ToShortDateString()" class="client-form-input" readonly />
+            </div>
+
+            <div class="client-form-row">
+                <label class="client-form-label">Phone Number</label>
+                <input value="@Model.PhoneNumber" class="client-form-input" readonly />
+            </div>
+
+            <div class="client-form-row">
+                <label class="client-form-label">Email</label>
+                <input value="@Model.Email" class="client-form-input" readonly />
+            </div>
+
+            <div class="client-form-row">
+                <label class="client-form-label">ID Number</label>
+                <input value="@Model.IDNumber" class="client-form-input" readonly />
+            </div>
+
+            <div class="client-form-row">
+                <label class="client-form-label">Specialist</label>
+                <input value="@Model.SpecialistId" class="client-form-input" readonly />
+            </div>
+
+            <div class="client-form-buttons">
+                <a asp-action="Edit" asp-route-id="@Model.ClientId" class="client-form-btn">Edit</a>
+                <a asp-action="Index" class="client-form-btn client-secondary-btn">Back to Clients</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@*Source: Microsoft Learn - ASP.NET Core MVC Views
+ https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio 
+ Source: Microsoft Learn - CRUD
+ https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support
+Description: Razor syntax used to display dynamic data such as events,venues and bookings.*@
+
+
+@*References*@
+@*wadepickett (2026). Part 3, add a view to an ASP.NET Core MVC app. [online] Microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio [Accessed 18 Mar. 2026].*@
+@*Rick-Anderson (n.d.). Provide CRUD (Create, Read, Update, Delete) Data Form Entry Support. [online] learn.microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support [Accessed 18 Mar. 2026].*@
+@*Codecademy (2025). What is CRUD? Explained. [online] Codecademy. Available at: https://www.codecademy.com/article/what-is-crud-explained [Accessed 18 Mar. 2026].*@

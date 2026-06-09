@@ -1,0 +1,109 @@
+﻿@model EventEase.Models.Venue
+
+@{
+    ViewData["Title"] = "Create Venue";
+}
+
+<div class="create-venue-page">
+
+    <div class="create-venue-title-wrap">
+        <h1 class="create-venue-title">Create Venue</h1>
+    </div>
+
+    <div class="create-venue-box">
+        <form asp-action="Create" method="post" enctype="multipart/form-data" class="create-venue-form">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="create-venue-row">
+                <label asp-for="VenueName" class="create-venue-label">Venue Name</label>
+                <input asp-for="VenueName" class="create-venue-input" />
+                <span asp-validation-for="VenueName" class="text-danger"></span>
+            </div>
+
+            <div class="create-venue-row">
+                <label asp-for="Location" class="create-venue-label">Location</label>
+                <input asp-for="Location" class="create-venue-input" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+
+            <div class="create-venue-row">
+                <label asp-for="Capacity" class="create-venue-label">Capacity</label>
+                <input asp-for="Capacity" class="create-venue-input" />
+                <span asp-validation-for="Capacity" class="text-danger"></span>
+            </div>
+
+            <div class="create-venue-row">
+                <label class="create-venue-label">Upload Venue Image</label>
+                <input type="file" name="imageFile" class="create-venue-input" accept="image/*" />
+            </div>
+
+            <div class="create-venue-row availability-row">
+                <label asp-for="IsAvailable" class="create-venue-label">Available</label>
+                <input asp-for="IsAvailable" type="checkbox" class="create-venue-checkbox" />
+            </div>
+
+            <div class="create-venue-buttons">
+                <button type="submit" class="create-venue-btn">Create</button>
+                <a asp-action="Index" class="create-venue-btn secondary-btn">Back to Venue</a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+@*Source: Microsoft Learn - ASP.NET Core MVC Views
+ https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio 
+ Source: Microsoft Learn - CRUD
+ https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support
+Description: Razor syntax used to display dynamic data such as events,venues and bookings.*@
+
+
+@*References*@
+@*wadepickett (2026). Part 3, add a view to an ASP.NET Core MVC app. [online] Microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio [Accessed 18 Mar. 2026].*@
+@*Rick-Anderson (n.d.). Provide CRUD (Create, Read, Update, Delete) Data Form Entry Support. [online] learn.microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support [Accessed 18 Mar. 2026].*@
+@*Codecademy (2025). What is CRUD? Explained. [online] Codecademy. Available at: https://www.codecademy.com/article/what-is-crud-explained [Accessed 18 Mar. 2026].*@
+@*stevenmatthew (2025). Upload a blob with .NET - Azure Storage. [online] Microsoft.com. Available at: https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-upload? [Accessed 7 May 2026].*@
+@*akashdubey-ms (2023). Introduction to Blob (object) Storage - Azure Storage. [online] Microsoft.com. Available at: https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction? [Accessed 7 May 2026].*@
+@*stevenmatthew (2024). Quickstart: Azure Blob Storage library - .NET. [online] Microsoft.com. Available at: https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-dotnet?utm_source=chatgpt.com&tabs=visual-studio%2Cmanaged-identity%2Croles-azure-portal%2Csign-in-azure-cli%2Cidentity-visual-studio&pivots=blob-storage-quickstart-scratch [Accessed 7 May 2026].*@
+
+@*CODE ATTRIBUTION
+
+The following sources were used during the development of this ASP.NET Core MVC application:
+
+ASP.NET Core MVC CRUD Functionality:
+Microsoft Learn
+https://learn.microsoft.com/en-us/aspnet/core/data/ef-mvc/crud?view=aspnetcore-10.0
+
+Azure Blob Storage Upload Functionality:
+Microsoft Learn
+https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-upload
+
+Azure Blob Storage Introduction:
+Microsoft Learn
+https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction
+
+Azure Blob Storage .NET Quickstart:
+Microsoft Learn
+https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-dotnet
+
+Azure BlobClient Upload Method:
+Microsoft Learn
+https://learn.microsoft.com/en-us/dotnet/api/azure.storage.blobs.blobclient.upload
+
+Azure Storage Explorer:
+Microsoft Azure
+https://azure.microsoft.com/en-us/products/storage/storage-explorer/
+
+Azure AI Search Documentation:
+Microsoft Learn
+https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
+
+*@

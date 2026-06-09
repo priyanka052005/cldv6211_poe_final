@@ -1,0 +1,91 @@
+﻿@model EventEase.Models.Booking
+
+@{
+    ViewData["Title"] = "Edit Booking";
+}
+
+<div class="booking-form-page">
+
+    <div class="booking-form-title-wrap">
+        <h1 class="booking-form-title">Edit Booking</h1>
+    </div>
+
+    <div class="booking-form-box">
+        <form asp-action="Edit" method="post" class="booking-form-layout">
+            <input type="hidden" asp-for="BookingId" />
+            <input type="hidden" asp-for="ReferenceNumber" />
+
+            <div class="booking-form-row">
+                <label asp-for="BookingName" class="booking-form-label">Booking</label>
+                <input asp-for="BookingName" class="booking-form-input" />
+            </div>
+
+            <div class="booking-form-row">
+                <label asp-for="StartDate" class="booking-form-label">Start date</label>
+                <input asp-for="StartDate" type="date" class="booking-form-input" />
+            </div>
+
+            <div class="booking-form-row">
+                <label class="booking-form-label">Reference no.</label>
+                <input value="@Model.ReferenceNumber" class="booking-form-input" readonly />
+            </div>
+
+            <div class="booking-form-row">
+                <label asp-for="SpecialistId" class="booking-form-label">Specialist</label>
+                <select asp-for="SpecialistId" asp-items="ViewBag.Specialists" class="booking-form-input">
+                    <option value="">Select Specialist</option>
+                </select>
+            </div>
+
+            <div class="booking-form-row">
+                <label asp-for="EventTypeId" class="booking-form-label">Event type</label>
+                <select asp-for="EventTypeId" asp-items="ViewBag.EventTypes" class="booking-form-input">
+                    <option value="">Select Event Type</option>
+                </select>
+            </div>
+
+            <div class="booking-form-row">
+                <label asp-for="EndDate" class="booking-form-label">End date</label>
+                <input asp-for="EndDate" type="date" class="booking-form-input" />
+            </div>
+
+            <div class="booking-form-row">
+                <label asp-for="ClientId" class="booking-form-label">Client</label>
+                <select asp-for="ClientId" asp-items="ViewBag.Clients" class="booking-form-input">
+                    <option value="">Select Client</option>
+                </select>
+            </div>
+
+            <div class="booking-form-row">
+                <label asp-for="VenueId" class="booking-form-label">Venue</label>
+                <select asp-for="VenueId" asp-items="ViewBag.Venues" class="booking-form-input">
+                    <option value="">Select Venue Later</option>
+                </select>
+            </div>
+
+            <div class="booking-form-description-wrap">
+                <label asp-for="Description" class="booking-form-description-label">Description</label>
+                <textarea asp-for="Description" class="booking-form-description-box"></textarea>
+            </div>
+
+            <div class="booking-form-buttons">
+                <button type="submit" class="booking-form-btn">Save</button>
+                <a asp-action="Index" class="booking-form-btn booking-secondary-btn">Back to Bookings</a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+@*Source: Microsoft Learn - ASP.NET Core MVC Views
+ https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio 
+ Source: Microsoft Learn - CRUD
+ https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support
+Description: Razor syntax used to display dynamic data such as events,venues and bookings.*@
+
+
+@*References*@
+@*wadepickett (2026). Part 3, add a view to an ASP.NET Core MVC app. [online] Microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio [Accessed 18 Mar. 2026].*@
+@*Rick-Anderson (n.d.). Provide CRUD (Create, Read, Update, Delete) Data Form Entry Support. [online] learn.microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support [Accessed 18 Mar. 2026].*@
+@*Codecademy (2025). What is CRUD? Explained. [online] Codecademy. Available at: https://www.codecademy.com/article/what-is-crud-explained [Accessed 18 Mar. 2026].*@

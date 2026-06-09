@@ -1,0 +1,82 @@
+﻿@model EventEase.Models.Booking
+
+@{
+    ViewData["Title"] = "Delete Booking";
+}
+
+<div class="booking-form-page">
+
+    <div class="booking-form-title-wrap">
+        <h1 class="booking-form-title">Delete Booking</h1>
+    </div>
+
+    <div class="booking-form-box">
+        <form asp-action="Delete" method="post" class="booking-form-layout">
+            <input type="hidden" asp-for="BookingId" />
+
+            <div class="booking-form-row">
+                <label class="booking-form-label">Booking</label>
+                <input value="@Model.BookingId" class="booking-form-input" readonly />
+            </div>
+
+            <div class="booking-form-row">
+                <label class="booking-form-label">Event type</label>
+                <input value="@Model.EventTypeId" class="booking-form-input" readonly />
+            </div>
+
+            <div class="booking-form-row">
+                <label class="booking-form-label">Start date</label>
+                <input value="@Model.StartDate.ToShortDateString()" class="booking-form-input" readonly />
+            </div>
+
+            <div class="booking-form-row">
+                <label class="booking-form-label">End date</label>
+                <input value="@Model.EndDate.ToShortDateString()" class="booking-form-input" readonly />
+            </div>
+
+            <div class="booking-form-row">
+                <label class="booking-form-label">Reference no.</label>
+                <input value="@Model.ReferenceNumber" class="booking-form-input" readonly />
+            </div>
+
+            <div class="booking-form-row">
+                <label class="booking-form-label">Client</label>
+                <input value="@Model.ClientId" class="booking-form-input" readonly />
+            </div>
+
+            <div class="booking-form-row">
+                <label class="booking-form-label">Specialist</label>
+                <input value="@Model.SpecialistId" class="booking-form-input" readonly />
+            </div>
+
+            <div class="booking-form-row">
+                <label class="booking-form-label">Venue</label>
+                <input value="@Model.VenueId" class="booking-form-input" readonly />
+            </div>
+
+            <div class="booking-form-description-wrap">
+                <label class="booking-form-description-label">Description</label>
+                <textarea class="booking-form-description-box" readonly>@Model.Description</textarea>
+            </div>
+
+            <div class="booking-form-buttons">
+                <button type="submit" class="booking-form-btn">Delete</button>
+                <a asp-action="Index" class="booking-form-btn booking-secondary-btn">Back to Bookings</a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+@*Source: Microsoft Learn - ASP.NET Core MVC Views
+ https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio 
+ Source: Microsoft Learn - CRUD
+ https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support
+Description: Razor syntax used to display dynamic data such as events,venues and bookings.*@
+
+
+@*References*@
+@*wadepickett (2026). Part 3, add a view to an ASP.NET Core MVC app. [online] Microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio [Accessed 18 Mar. 2026].*@
+@*Rick-Anderson (n.d.). Provide CRUD (Create, Read, Update, Delete) Data Form Entry Support. [online] learn.microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support [Accessed 18 Mar. 2026].*@
+@*Codecademy (2025). What is CRUD? Explained. [online] Codecademy. Available at: https://www.codecademy.com/article/what-is-crud-explained [Accessed 18 Mar. 2026].*@

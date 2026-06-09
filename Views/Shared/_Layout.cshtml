@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EventEase</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="ee-body">
+    <div class="ee-page-shell">
+        <header class="ee-top-header">
+            <div class="ee-logo-wrap">
+                <img src="~/images/eventease-logo.png" alt="EventEase Logo" class="ee-logo" />
+            </div>
+
+            <div class="ee-title-wrap">
+                <h1 class="ee-main-title">Event Ease</h1>
+            </div>
+
+            <div class="ee-header-icons">
+                <a asp-controller="Home" asp-action="Index" class="ee-home-link">
+                    <i class="fa-solid fa-house ee-home-icon"></i>
+                </a>
+
+                <i class="fa-regular fa-circle-user ee-profile-icon"></i>
+            </div>
+
+        </header>
+
+        <nav class="ee-nav-bar">
+            <a asp-controller="Events" asp-action="Index" class="ee-nav-pill">Events</a>
+            <a asp-controller="Venues" asp-action="Index" class="ee-nav-pill">Venues</a>
+            <a asp-controller="Bookings" asp-action="Index" class="ee-nav-pill">Bookings</a>
+            <a asp-controller="Clients" asp-action="Index" class="ee-nav-pill">Clients</a>
+            <a asp-controller="Specialists" asp-action="Index" class="ee-nav-pill">Specialist</a>
+        </nav>
+
+        <main class="ee-main-content">
+            @RenderBody()
+        </main>
+    </div>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
+
+@*Source: Microsoft Learn - ASP.NET Core MVC Views
+ https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio 
+ Source: Microsoft Learn - CRUD
+ https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support
+Description: Razor syntax used to display dynamic data such as events,venues and bookings.*@
+
+
+@*References*@
+@*wadepickett (2026). Part 3, add a view to an ASP.NET Core MVC app. [online] Microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio [Accessed 18 Mar. 2026].*@
+@*Rick-Anderson (n.d.). Provide CRUD (Create, Read, Update, Delete) Data Form Entry Support. [online] learn.microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support [Accessed 18 Mar. 2026].*@
+@*Codecademy (2025). What is CRUD? Explained. [online] Codecademy. Available at: https://www.codecademy.com/article/what-is-crud-explained [Accessed 18 Mar. 2026].*@

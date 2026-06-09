@@ -1,0 +1,60 @@
+﻿@model IEnumerable<EventEase.Models.Booking>
+
+@{
+    ViewData["Title"] = "Bookings";
+    var clientNames = ViewBag.ClientNames as Dictionary<int, string>;
+    var specialistNames = ViewBag.SpecialistNames as Dictionary<int, string>;
+    var eventTypeNames = ViewBag.EventTypeNames as Dictionary<int, string>;
+    var venueNames = ViewBag.VenueNames as Dictionary<int, string>;
+}
+
+<div class="bookings-index-page">
+    <div class="bookings-main-area">
+        <div class="bookings-create-btn-wrap">
+            <a asp-action="Create" class="bookings-create-btn">Create Booking</a>
+        </div>
+
+        <form asp-action="Index" method="get" class="booking-search-form">
+            <input type="text" name="searchString" value="@ViewBag.SearchString" placeholder="Search bookings..." class="booking-search-input" />
+            <button type="submit" class="booking-search-btn">Search</button>
+        </form>
+
+        <div class="bookings-card-list">
+            @foreach (var item in Model)
+            {
+                <div class="booking-display-card">
+                    <div class="booking-display-info-box">
+                        <div><strong>@item.BookingName</strong></div>
+                        <div><strong>Reference No:</strong> @item.ReferenceNumber</div>
+                        <div><strong>Event Type:</strong> @(eventTypeNames != null && eventTypeNames.ContainsKey(item.EventTypeId) ? eventTypeNames[item.EventTypeId] : "Not set")</div>
+                        <div><strong>Start Date:</strong> @item.StartDate.ToShortDateString()</div>
+                        <div><strong>End Date:</strong> @item.EndDate.ToShortDateString()</div>
+                        <div><strong>Client:</strong> @(clientNames != null && clientNames.ContainsKey(item.ClientId) ? clientNames[item.ClientId] : "Not set")</div>
+                        <div><strong>Specialist:</strong> @(specialistNames != null && specialistNames.ContainsKey(item.SpecialistId) ? specialistNames[item.SpecialistId] : "Not set")</div>
+                        <div><strong>Venue:</strong> @(item.VenueId.HasValue && venueNames != null && venueNames.ContainsKey(item.VenueId.Value) ? venueNames[item.VenueId.Value] : "Not assigned")</div>
+                        <div><strong>Status:</strong> @item.Status</div>
+                        <div><strong>Description:</strong> @item.Description</div>
+                    </div>
+
+                    <div class="booking-display-links">
+                        <a asp-action="Edit" asp-route-id="@item.BookingId">Edit</a> |
+                        <a asp-action="Details" asp-route-id="@item.BookingId">Details</a> |
+                        <a asp-action="Delete" asp-route-id="@item.BookingId">Delete</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@*Source: Microsoft Learn - ASP.NET Core MVC Views
+ https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio 
+ Source: Microsoft Learn - CRUD
+ https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support
+Description: Razor syntax used to display dynamic data such as events,venues and bookings.*@
+
+
+@*References*@
+@*wadepickett (2026). Part 3, add a view to an ASP.NET Core MVC app. [online] Microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio [Accessed 18 Mar. 2026].*@
+@*Rick-Anderson (n.d.). Provide CRUD (Create, Read, Update, Delete) Data Form Entry Support. [online] learn.microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support [Accessed 18 Mar. 2026].*@
+@*Codecademy (2025). What is CRUD? Explained. [online] Codecademy. Available at: https://www.codecademy.com/article/what-is-crud-explained [Accessed 18 Mar. 2026].*@

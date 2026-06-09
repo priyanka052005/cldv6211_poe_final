@@ -1,0 +1,92 @@
+﻿@model IEnumerable<EventEase.Models.Event>
+
+@{
+    ViewData["Title"] = "Events";
+}
+
+<div class="events-index-page">
+
+    <div class="events-main-area">
+
+      
+        <div class="events-header-row">
+            
+
+            <a asp-action="Create" class="events-create-btn">Create Event</a>
+        </div>
+
+        <form method="get" class="search-form">
+            <input type="text"
+                   name="searchString"
+                   value="@Context.Request.Query["searchString"]"
+                   placeholder="Search events..."
+                   class="search-input" />
+
+            <button type="submit" class="search-btn">Search</button>
+
+            <a asp-action="Index" class="search-btn clear-btn">Clear</a>
+        </form>
+
+       
+        <div class="events-card-list">
+            @foreach (var item in Model)
+            {
+                <div class="event-display-card">
+
+                    <div class="event-display-image-box">
+                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                        {
+                            <img src="@item.ImageUrl" alt="@item.EventName" class="event-display-image" />
+                        }
+                    </div>
+
+                    <div class="event-display-info-box">
+
+                        <h4 class="event-name">@item.EventName</h4>
+
+                        <div><strong>Date:</strong> @item.StartDate.ToShortDateString() - @item.EndDate.ToShortDateString()</div>
+
+                        <div><strong>Reference:</strong> @item.ReferenceNumber</div>
+
+                        <div class="event-description">
+                            @item.Description
+                        </div>
+
+                        <div class="event-display-links">
+                            <a asp-action="Edit" asp-route-id="@item.EventId">Edit</a> |
+                            <a asp-action="Details" asp-route-id="@item.EventId">Details</a> |
+                            <a asp-action="Delete" asp-route-id="@item.EventId">Delete</a>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+
+    </div>
+
+    <div class="events-types-sidebar">
+        <div class="event-type-pill">Weddings</div>
+        <div class="event-type-pill">Birthdays</div>
+        <div class="event-type-pill">Conference</div>
+        <div class="event-type-pill">Corporate Event</div>
+        <div class="event-type-pill">Concert</div>
+        <div class="event-type-pill">Charity Event</div>
+        <div class="event-type-pill">Festival</div>
+        <div class="event-type-pill">Seminar / Workshop</div>
+        <div class="event-type-pill">Product Launch</div>
+        <div class="event-type-pill">Graduation</div>
+    </div>
+
+</div>
+@*Source: Microsoft Learn - ASP.NET Core MVC Views
+ https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio 
+ Source: Microsoft Learn - CRUD
+ https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support
+Description: Razor syntax used to display dynamic data such as events,venues and bookings.*@
+
+
+@*References*@
+@*wadepickett (2026). Part 3, add a view to an ASP.NET Core MVC app. [online] Microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio [Accessed 18 Mar. 2026].*@
+@*Rick-Anderson (n.d.). Provide CRUD (Create, Read, Update, Delete) Data Form Entry Support. [online] learn.microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support [Accessed 18 Mar. 2026].*@
+@*Codecademy (2025). What is CRUD? Explained. [online] Codecademy. Available at: https://www.codecademy.com/article/what-is-crud-explained [Accessed 18 Mar. 2026].*@

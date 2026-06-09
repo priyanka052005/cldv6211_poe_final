@@ -1,0 +1,67 @@
+﻿@model EventEase.Models.Specialist
+
+@{
+    ViewData["Title"] = "Add Specialist";
+}
+
+<div class="specialist-form-page">
+
+    <div class="specialist-form-title-wrap">
+        <h1 class="specialist-form-title">Add Specialist</h1>
+    </div>
+
+    <div class="specialist-form-box">
+        <form asp-action="Create" method="post" class="specialist-form-layout">
+
+            <div class="specialist-form-row">
+                <label asp-for="FirstName" class="specialist-form-label">First Name</label>
+                <input asp-for="FirstName" class="specialist-form-input" />
+            </div>
+
+            <div class="specialist-form-row">
+                <label asp-for="LastName" class="specialist-form-label">Last Name</label>
+                <input asp-for="LastName" class="specialist-form-input" />
+            </div>
+
+            <div class="specialist-form-row">
+                <label asp-for="WorkNumber" class="specialist-form-label">Work Number</label>
+                <input asp-for="WorkNumber" class="specialist-form-input" />
+            </div>
+
+            <div class="specialist-form-row">
+                <label asp-for="WorkEmail" class="specialist-form-label">Work Email</label>
+                <input asp-for="WorkEmail" class="specialist-form-input" />
+            </div>
+
+            <div class="specialist-form-row">
+                <label asp-for="EmployeeCode" class="specialist-form-label">Employee Code</label>
+                <input asp-for="EmployeeCode" class="specialist-form-input" />
+            </div>
+
+            <div class="specialist-form-buttons">
+                <button type="submit" class="specialist-form-btn">Create</button>
+                <a asp-action="Index" class="specialist-form-btn specialist-secondary-btn">Back to Profiles</a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+@*Source: Microsoft Learn - ASP.NET Core MVC Views
+ https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio 
+ Source: Microsoft Learn - CRUD
+ https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support
+Description: Razor syntax used to display dynamic data such as events,venues and bookings.*@
+
+
+@*References*@
+@*wadepickett (2026). Part 3, add a view to an ASP.NET Core MVC app. [online] Microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/adding-view?view=aspnetcore-10.0&tabs=visual-studio [Accessed 18 Mar. 2026].*@
+@*Rick-Anderson (n.d.). Provide CRUD (Create, Read, Update, Delete) Data Form Entry Support. [online] learn.microsoft.com. Available at: https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions-1/nerddinner/provide-crud-create-read-update-delete-data-form-entry-support [Accessed 18 Mar. 2026].*@
+@*Codecademy (2025). What is CRUD? Explained. [online] Codecademy. Available at: https://www.codecademy.com/article/what-is-crud-explained [Accessed 18 Mar. 2026].*@
